@@ -25,21 +25,14 @@ window.google = { script: { run: {
   })
 } } };
 
-// Matikan efek gerak di JavaScript (miring, terbang, konfeti, riak, parallax)
-const mediaAsli = window.matchMedia.bind(window);
-window.matchMedia = q => q.includes('reduced-motion') ? { matches: true } : mediaAsli(q);
-
 document.head.insertAdjacentHTML('beforeend', `<style>
-/* Ringan */
+/* Ringan: blur dan cahaya latar mati, animasi lain tetap hidup */
 .blob { display: none !important; }
 body { background: linear-gradient(160deg, #06202e, #0a3a4f 48%, #0c5a6c) !important; }
 .dglass, .glass, .toast, .overlay { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-.fade-up, .scanline, .skeleton, .modal > * { animation: none !important; }
-.card { transform: none !important; will-change: auto !important; }
-.card::before, .btn-shine::after { display: none !important; }
-.thumb img { transform: none !important; }
-.card, .pill, .modal, .overlay, #cartPanel, .cbadge, .bar span { transition-duration: .2s !important; }
-.check-circle, .check-mark { animation: none !important; stroke-dashoffset: 0 !important; }
+
+.card { transform: translateY(0); will-change: auto !important; transition: transform .25s, box-shadow .25s !important; }
+.card:hover { transform: translateY(-4px); }
 
 /* Kartu seragam */
 .card { container-type: inline-size; display: flex; flex-direction: column; }
